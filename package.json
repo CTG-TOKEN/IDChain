@@ -1,0 +1,25 @@
+{
+  "name": "idchain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first Ethereum identity attestation and access control prototype",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "compile": "node compile.mjs",
+    "test": "node --test --test-concurrency=1 test.mjs ui-test.mjs",
+    "start": "node demo.mjs"
+  },
+  "devDependencies": {
+    "solc": "0.8.39",
+    "ethers": "6.18.0",
+    "hardhat": "3.25.0"
+  },
+  "overrides": {
+    "zod": "4.6.6",
+    "tmp": "0.2.7"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDChain — Identity access lab</title><link rel="stylesheet" href="/style.css">
+<script type="module" src="/ui.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark">ID</span><strong>IDChain</strong><span class="badge">v0.1.0 preview</span></div><span class="local">LOCAL SIMULATION</span></header>
+<main>
+<section class="hero"><p class="eyebrow">IDENTITY & ACCESS · DEMO LAB</p><h1>Identity, without exposing identity documents.</h1><p>Explore a permissioned Ethereum attestation registry with synthetic wallets. No fingerprint, photo, ID number, wallet connection or real transaction.</p>
+<div class="notice">This prototype proves the contract's access-control behavior, not a person's real-world identity. Every action is on a temporary local test chain.</div></section>
+<section class="summary" aria-label="Current status">
+<div><small>01 / Wallet opt-in</small><strong id="enrolled">—</strong></div>
+<div><small>02 / Attestation</small><strong id="verified">—</strong></div>
+<div><small>03 / Service access</small><strong id="access">—</strong></div>
+</section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">TRY THE WORKFLOW</p><h2>Three independent roles</h2></div><span id="paused" class="badge">—</span></div>
+<div class="roles">
+<article><p class="eyebrow">SUBJECT</p><h3>Register wallet</h3><p>The synthetic wallet opts in. Registration alone grants no privileges.</p><button data-action="register">1 · Register</button><button data-action="withdraw" class="secondary">Withdraw</button></article>
+<article><p class="eyebrow">TRUSTED ISSUER</p><h3>Issue attestation</h3><p>Only an authorized issuer may grant an expiring credential after opt-in.</p><button data-action="verify">2 · Verify (demo)</button><button data-action="revokeIdentity" class="secondary">Revoke identity</button></article>
+<article><p class="eyebrow">RESOURCE MANAGER</p><h3>Grant permission</h3><p>A valid credential is necessary, but it does not automatically unlock a service.</p><button data-action="grant">3 · Grant access</button><button data-action="revoke" class="secondary">Revoke access</button></article>
+</div><p id="feedback" aria-live="polite" role="status">Connecting to local test chain…</p>
+</section>
+<section class="panel"><h2>Security controls</h2><p>Try disabling the issuer, pausing the registry, or advancing time. Access fails closed.</p><div class="actions">
+<button data-action="issuerOff" class="secondary">Disable issuer</button><button data-action="issuerOn" class="secondary">Enable issuer</button>
+<button data-action="pause" class="secondary">Pause registry</button><button data-action="resume" class="secondary">Resume registry</button>
+<button data-action="advance" class="secondary">Advance 11 min</button><button data-action="reset" class="secondary danger">Reset demo</button></div>
+<dl><dt>Network</dt><dd id="network">—</dd><dt>Contract</dt><dd id="contract">—</dd><dt>Issuer active</dt><dd id="trusted">—</dd><dt>Credential version</dt><dd id="version">—</dd><dt>Expiry</dt><dd id="expiry">—</dd><dt>Simulation time</dt><dd id="time">—</dd><dt>Subject (synthetic)</dt><dd id="user">—</dd></dl></section>
+</main><footer>MIT · Experimental source preview · No live deployment · No CTG token issuance</footer>
+</body></html>

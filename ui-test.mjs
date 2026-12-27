@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeDemo} from './demo.mjs';
+test('local app: serves UI, validates host/origin/action, exercises complete contract workflow',async t=>{
+ const app=await makeDemo();
+ await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));t.after(()=>app.close());
+ const url='http://127.0.0.1:'+app.server.address().port;
+ const get=async()=>await (await fetch(url+'/api/status')).json();
+ const post=async(action,opts={})=>await fetch(url+'/api/action',{method:'POST',headers:{'content-type':'application/json',origin:url,...opts.headers},body:JSON.stringify({action,...opts.body})});
+ const page=await fetch(url);assert.equal(page.status,200);assert.match(await page.text(),/IDChain/);assert.match(page.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+ assert.equal((await fetch(url+'/ui.mjs')).status,200);assert.equal((await fetch(url+'/style.css')).status,200);
+ assert.equal((await get()).access,false);assert.equal((await post('verify')).status,409);
+ assert.equal((await post('register',{headers:{origin:'https://example.test'}})).status,403);
+ assert.equal((await post('register',{body:{document:'never accepted'}})).status,400);
+ assert.equal((await post('constructor')).status,400);
+ assert.equal((await post('register')).status,200);assert.equal((await get()).verified,false);
+ assert.equal((await post('verify')).status,200);assert.equal((await get()).verified,true);
+ assert.equal((await post('grant')).status,200);assert.equal((await get()).access,true);
+ assert.equal((await post('advance')).status,200);assert.equal((await get()).access,false);
+ assert.equal((await post('reset')).status,200);assert.equal((await get()).enrolled,false);
+});
